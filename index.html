@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Encodage des caractères et adaptation mobile -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tenir : 5 scénarios de crise réalistes, 13 fiches pratiques, gestes d'urgence, plan familial et checklist. Fonctionne sans Internet.">
+  <meta name="theme-color" content="#040b06">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23040b06'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%231aff80' stroke-width='3'/%3E%3C/svg%3E">
+  <title>Tenir : le guide de crise qui marche sans Internet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-green">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <noscript><p class="noscript">JavaScript est nécessaire pour afficher les fiches, le simulateur et la checklist.</p></noscript>
+  <!-- Effet visuel d'écran cathodique (lignes de balayage + courbure légère) -->
+  <div class="crt-scanlines" aria-hidden="true"></div>
+  <div class="crt-vignette" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="pip-header">
+    <svg class="mascot mood-mid" id="mascot" viewBox="0 0 120 150" role="img" aria-label="Mascotte du guide : un petit survivant avec une lampe frontale et une radio">
+      <g fill="var(--pip-faint)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <!-- jambes et bottes -->
+        <path d="M46 112v22h-8a4 4 0 0 0-4 4v2h22v-28M74 112v22h8a4 4 0 0 1 4 4v2H64v-28" fill="none"/>
+        <!-- corps : veste à capuche -->
+        <path d="M34 66q0-8 10-8h32q10 0 10 8v46H34z"/>
+        <path d="M60 60v52M52 74h-6M52 84h-6" fill="none"/>
+        <!-- bras gauche + radio -->
+        <path d="M34 70l-14 22" fill="none"/>
+        <rect x="6" y="88" width="22" height="16" rx="3"/>
+        <path d="M12 88l-4-12M14 96h8M14 100h8" fill="none"/>
+        <!-- bras droit levé (salut) -->
+        <path d="M86 70l16 -16" fill="none"/>
+        <circle cx="105" cy="50" r="5"/>
+        <!-- tête -->
+        <circle cx="60" cy="34" r="22"/>
+        <!-- bonnet + lampe -->
+        <path d="M38 30q2-20 22-20t22 20z"/>
+        <path d="M36 30h48" fill="none"/>
+        <circle cx="60" cy="20" r="5" fill="currentColor"/>
+        <!-- visage -->
+        <circle cx="52" cy="38" r="2.4" fill="currentColor" stroke="none"/>
+        <circle cx="68" cy="38" r="2.4" fill="currentColor" stroke="none"/>
+        <path class="mouth-good" d="M50 46q10 10 20 0" fill="none"/>
+        <path class="mouth-mid" d="M52 48h16" fill="none"/>
+        <path class="mouth-bad" d="M50 52q10-9 20 0" fill="none"/>
+        <path class="sweat" d="M80 36q3 5 0 8q-3-3 0-8z" fill="currentColor" stroke="none"/>
+      </g>
+    </svg>
+      <div class="pip-header-left">
+        <span class="top-badge">GUIDE CITOYEN // HORS-LIGNE</span>
+        <h1 class="pip-title">TENIR : LE GUIDE DE CRISE QUI MARCHE SANS INTERNET</h1>
+      </div>
+
+      <div class="pip-header-right">
+        <button type="button" class="pip-btn pip-btn-small" id="theme-toggle-btn" aria-label="Changer la couleur de l'écran">
+          ÉCRAN : VERT PHOSPHORE
+        </button>
+        <!-- Bouton pour activer ou couper les lignes de balayage CRT -->
+        <button type="button" class="pip-btn pip-btn-small" id="crt-toggle-btn" aria-pressed="true">
+          
+          CRT : ON
+        </button>
+        <button type="button" class="pip-btn pip-btn-small pip-btn-alert" id="crisis-btn" aria-pressed="false">MODE URGENCE : OFF</button>
+        <button type="button" class="pip-btn pip-btn-small" id="print-btn">IMPRIMER / PDF</button>
+      </div>
+    </header>
+
+    <nav class="pip-tabs" role="tablist" aria-label="Sections du terminal">
+      <button type="button" class="pip-tab active" data-tab="scenarios" id="btn-scenarios" role="tab" aria-controls="tab-scenarios" aria-selected="true">
+        [1] SCÉNARIOS RÉELS
+      </button>
+      <button type="button" class="pip-tab" data-tab="survie" id="btn-survie" role="tab" aria-controls="tab-survie" aria-selected="false">
+        [2] COMMENT S'EN SORTIR
+      </button>
+      <button type="button" class="pip-tab" data-tab="simulateur" id="btn-simulateur" role="tab" aria-controls="tab-simulateur" aria-selected="false">
+        [3] TESTER UNE CRISE
+      </button>
+      <button type="button" class="pip-tab" data-tab="checklist" id="btn-checklist" role="tab" aria-controls="tab-checklist" aria-selected="false">
+        [4] KIT DE BASE
+      </button>
+      <button type="button" class="pip-tab tab-alert" data-tab="urgence" id="btn-urgence" role="tab" aria-controls="tab-urgence" aria-selected="false">
+        [5] URGENCE
+      </button>
+      <button type="button" class="pip-tab" data-tab="plan" id="btn-plan" role="tab" aria-controls="tab-plan" aria-selected="false">
+        [6] MON PLAN
+      </button>
+    </nav>
+
+    <div class="emergency-bar" role="note">
+      <strong>URGENCE VITALE :</strong>
+      <span>112 (Europe)</span><span>15 SAMU</span><span>18 Pompiers</span><span>17 Police</span><span>114 SMS (sourds/malentendants)</span>
+      <span>Intoxication : centre antipoison local</span>
+    </div>
+
+    <!-- Barre de sous-statut façon jauges S.P.E.C.I.A.L. -->
+    <div class="pip-subbar">
+      <span>SECTEUR : EUROPE / FRANCE</span>
+      <span>ÉTAT RÉSEAU : <strong id="global-status-text">STABLE (VEILLE)</strong></span>
+      <span id="pip-clock">HEURE LOCALE --:--:--</span>
+    </div>
+
+    <!-- ===================================================================
+         ONGLET 1 : LES SCÉNARIOS RÉALISTES QUI PEUVENT SE PRODUIRE
+         =================================================================== -->
+    <main class="pip-screen" id="main">
+      <section id="tab-scenarios" role="tabpanel" aria-labelledby="btn-scenarios" class="tab-panel active">
+        <div class="panel-intro">
+          <h2>&gt; CE QUI PEUT VRAIMENT ARRIVER DANS LES ANNÉES À VENIR</h2>
+          <p>
+            Pas de science-fiction ni de fin du monde instantanée : les spécialistes de l'énergie, du climat et des réseaux
+            identifient <strong>5 crises concrètes</strong> qui peuvent frapper notre quotidien de façon temporaire ou durable.
+            Clique sur chaque scénario pour voir <strong>ce qui se passe concrètement</strong> et <strong>quoi faire dès les premières heures</strong>.
+          </p>
+        </div>
+
+        <!-- Grille des 5 scénarios réalistes générée et enrichie par JS -->
+        <div class="scenarios-layout">
+          <div class="scenario-list" id="scenario-list">
+            <!-- Les boutons de scénarios sont injectés par script.js -->
+          </div>
+
+          <article class="scenario-detail-box" id="scenario-detail-box" aria-live="polite">
+            <!-- Le détail complet du scénario sélectionné s'affiche ici -->
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ONGLET 2 : COMMENT S'EN SORTIR (GUIDES SIMPLES ET DÉTAILLÉS)
+           =================================================================== -->
+      <section id="tab-survie" role="tabpanel" aria-labelledby="btn-survie" class="tab-panel">
+        <div class="panel-intro">
+          <h2>&gt; LES SOLUTIONS CONCRÈTES POUR S'EN SORTIR (EXPLIQUÉES SIMPLEMENT)</h2>
+          <p>
+            Chaque fiche explique <strong>à quoi ça sert</strong>, <strong>comment ça marche avec des mots simples</strong>,
+            et <strong>comment le mettre en place chez soi ou en groupe</strong>, même sans être ingénieur.
+          </p>
+        </div>
+
+        <!-- Filtres simples par besoin vital -->
+        <div class="pip-filter-bar">
+          <button type="button" class="pip-filter active" data-cat="all">TOUT VOIR (<span id="guide-count">13</span> GUIDES)</button>
+          <button type="button" class="pip-filter" data-cat="eau">EAU &amp; HYGIÈNE</button>
+          <button type="button" class="pip-filter" data-cat="energie">ÉLECTRICITÉ &amp; CHALEUR</button>
+          <button type="button" class="pip-filter" data-cat="nourriture">NOURRITURE &amp; JARDIN</button>
+          <button type="button" class="pip-filter" data-cat="radio">COMMUNICATION SANS INTERNET</button>
+        </div>
+
+        <!-- Recherche par mot simple -->
+        <div class="pip-search-wrap">
+          <label for="guide-search" class="sr-only">Chercher un guide</label>
+          <input
+            type="search"
+            id="guide-search"
+            class="pip-input"
+            placeholder="&gt; Taper un mot simple : eau, batterie, radio, potager, frigo, panneau..."
+          >
+        </div>
+
+        <!-- Grille des guides pratiques -->
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <div class="guides-grid" id="guides-grid"></div>
+      </section>
+
+      <!-- ===================================================================
+           ONGLET 3 : SIMULATEUR INTERACTIF DE CRISE
+           =================================================================== -->
+      <section id="tab-simulateur" role="tabpanel" aria-labelledby="btn-simulateur" class="tab-panel">
+        <div class="panel-intro">
+          <h2>&gt; SIMULATEUR D'INCIDENT : TESTE TA PRÉPARATION</h2>
+          <p>
+            Choisis un incident réaliste (coupure de courant de 5 jours, panne d'Internet et des cartes bancaires,
+            canicule prolongée...) et regarde comment ton foyer résiste selon ton équipement.
+          </p>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Colonne gauche : réglages de ton foyer -->
+          <div class="pip-box">
+            <h3>1. TON ÉQUIPEMENT ACTUEL</h3>
+
+            <div class="slider-row">
+              <label for="sim-water">Réserves d'eau &amp; filtration : <strong id="val-water">40%</strong></label>
+              <input type="range" id="sim-water" min="0" max="100" value="40">
+              <small>Ex : packs d'eau, bidons alimentaires, filtre à gravité.</small>
+            </div>
+
+            <div class="slider-row">
+              <label for="sim-power">Autonomie électrique &amp; chaleur : <strong id="val-power">35%</strong></label>
+              <input type="range" id="sim-power" min="0" max="100" value="35">
+              <small>Ex : batterie portable, petit panneau solaire, réchaud à gaz.</small>
+            </div>
+
+            <div class="slider-row">
+              <label for="sim-food">Réserves alimentaires &amp; potager : <strong id="val-food">50%</strong></label>
+              <input type="range" id="sim-food" min="0" max="100" value="50">
+              <small>Ex : conserves, pâtes/riz, bocaux, jardin ou échanges locaux.</small>
+            </div>
+
+            <div class="slider-row">
+              <label for="sim-comm">Radio &amp; entraide de voisinage : <strong id="val-comm">30%</strong></label>
+              <input type="range" id="sim-comm" min="0" max="100" value="30">
+              <small>Ex : radio à manivelle, talkie-walkie / LoRa, voisins connus.</small>
+            </div>
+
+            <div class="sim-actions">
+              <button type="button" class="pip-btn" data-crisis="blackout">SIMULER : COUPURE COURANT 5 JOURS</button>
+              <button type="button" class="pip-btn" data-crisis="cyber">SIMULER : PANNE INTERNET &amp; BANQUES</button>
+              <button type="button" class="pip-btn" data-crisis="heatwave">SIMULER : CANICULE &amp; RESTRICTION EAU</button>
+              <button type="button" class="pip-btn" data-crisis="supply">SIMULER : BLOCAGE CAMIONS &amp; RAYONS VIDES</button>
+              <button type="button" class="pip-btn pip-btn-outline" id="sim-reset-btn">REMETTRE À ZÉRO</button>
+            </div>
+          </div>
+
+          <div class="pip-box terminal-output-box" aria-live="polite">
+            <div class="box-title-bar">
+              <span>2. DIAGNOSTIC</span>
+              <span id="sim-score-badge">SCORE : -- / 100</span>
+            </div>
+
+            <div class="pip-meter">
+              <div class="pip-meter-fill" id="sim-meter-fill"></div>
+            </div>
+
+            <div class="sim-verdict" id="sim-verdict">
+              Ajuste tes curseurs à gauche ou clique sur un bouton de crise pour lancer l'analyse.
+            </div>
+
+            <div class="sim-log" id="sim-log"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ONGLET 4 : CHECKLIST INTERACTIVE DU KIT DE BASE
+           =================================================================== -->
+      <section id="tab-checklist" role="tabpanel" aria-labelledby="btn-checklist" class="tab-panel">
+        <div class="panel-intro">
+          <h2>&gt; CHECKLIST PRATIQUE : PAR QUOI COMMENCER SANS SE RUINER ?</h2>
+          <p>
+            Coche ce que tu as déjà à la maison. L'objectif n'est pas de devenir survivaliste dans un bunker,
+            mais de pouvoir tenir <strong>7 à 15 jours sereinement</strong> si les réseaux tombent en panne.
+          </p>
+        </div>
+
+        <div class="checklist-progress-bar">
+          <span>PRÉPARATION DU FOYER : <strong id="check-percent">0%</strong></span>
+          <button type="button" class="pip-btn pip-btn-small" id="clear-checks-btn">TOUT DÉCOCHER</button>
+        </div>
+
+        <div class="pip-meter" aria-hidden="true"><div class="pip-meter-fill" id="check-meter" style="width:0"></div></div>
+
+        <div class="pip-box calc-box">
+          <h3>COMBIEN FAUT-IL STOCKER ?</h3>
+          <div class="calc-row">
+            <label for="calc-persons">Personnes <input type="number" id="calc-persons" class="pip-input" min="1" max="20" value="2"></label>
+            <label for="calc-days">Jours d'autonomie <input type="number" id="calc-days" class="pip-input" min="1" max="60" value="10"></label>
+          </div>
+          <p id="calc-result" aria-live="polite"></p>
+        </div>
+
+        <div class="checklist-grid" id="checklist-grid">
+          <!-- Injecté par script.js avec sauvegarde automatique dans le navigateur -->
+        </div>
+      </section>
+      <!-- ONGLET 5 : URGENCE (gestes à faire tout de suite) -->
+      <section id="tab-urgence" role="tabpanel" aria-labelledby="btn-urgence" class="tab-panel">
+        <div class="panel-intro">
+          <h2>&gt; JE SUIS EN CRISE MAINTENANT : QUE FAIRE ?</h2>
+          <p>Danger de mort : appelle d'abord le <strong>112</strong> (ou le 15 / 18). Sinon, ouvre la situation qui correspond et suis les gestes dans l'ordre. Cette page marche sans réseau une fois le site chargé.</p>
+        </div>
+        <div class="urg-list" id="urg-list"></div>
+        <p class="legal">Ces fiches rappellent les gestes de base. Elles ne remplacent ni une formation (PSC1, gratuite ou peu chère auprès de la Protection civile, de la Croix-Rouge et des pompiers) ni les consignes des secours et des autorités.</p>
+      </section>
+
+      <!-- ONGLET 6 : MON PLAN (fiche foyer + inventaire daté, stockés uniquement sur cet appareil) -->
+      <section id="tab-plan" role="tabpanel" aria-labelledby="btn-plan" class="tab-panel">
+        <div class="panel-intro">
+          <h2>&gt; MON PLAN FAMILIAL ET MES RÉSERVES</h2>
+          <p>Remplis la fiche une fois, tant que tout va bien. Les données restent <strong>uniquement dans ce navigateur</strong> (rien n'est envoyé). Imprime la fiche et garde-la dans le carnet papier de ton kit.</p>
+        </div>
+        <div class="plan-grid">
+          <form class="pip-box" id="plan-form" onsubmit="return false">
+            <h3>1. FICHE FOYER</h3>
+            <div id="plan-fields"></div>
+            <div class="sim-actions">
+              <button type="button" class="pip-btn" id="plan-print-btn">IMPRIMER MA FICHE</button>
+              <button type="button" class="pip-btn pip-btn-outline" id="plan-clear-btn">EFFACER LA FICHE</button>
+            </div>
+          </form>
+          <div class="pip-box">
+            <h3>2. INVENTAIRE ET DATES LIMITES</h3>
+            <form class="inv-form" id="inv-form">
+              <label>Produit <input class="pip-input" id="inv-name" required maxlength="60" placeholder="Ex : conserves de thon"></label>
+              <label>Quantité <input class="pip-input" id="inv-qty" type="number" min="1" value="1"></label>
+              <label>À consommer avant <input class="pip-input" id="inv-date" type="date"></label>
+              <button type="submit" class="pip-btn">AJOUTER</button>
+            </form>
+            <p class="result-count" id="inv-summary" aria-live="polite"></p>
+            <ul class="inv-list" id="inv-list"></ul>
+            <div class="sim-actions"><button type="button" class="pip-btn pip-btn-outline" id="inv-export-btn">COPIER LA LISTE (TEXTE)</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pip-footer">
+      <span id="sw-status">HP 100/100</span>
+      <span>Informations générales : ne remplacent pas les consignes officielles ni un avis médical</span>
+      <span>GUIDE CITOYEN HORS-LIGNE // AUCUNE CONNEXION REQUISE</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
